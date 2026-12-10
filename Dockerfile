@@ -1,5 +1,5 @@
 # Use php-fpm image
-FROM mediawiki:stable-fpm
+FROM mediawiki:1.47.0-fpm
 
 # Install packages
 RUN apt-get update && \
