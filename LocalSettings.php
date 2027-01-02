@@ -146,6 +146,12 @@ wfLoadExtension('MobileFrontend');
 $wgMFDefaultSkinClass = 'MinervaNeue';
 wfLoadExtension('TemplateStyles');
 
+## Editing
+# One "Edit" button instead of "Edit" and "Edit source". Editors can still switch to source inside the editor
+$wgVisualEditorUseSingleEditTab = true;
+# Section edit links open the visual editor on desktop too, the default is mobile only
+$wgVisualEditorEnableVisualSectionEditing = true;
+
 ## Image uploads
 $wgFileExtensions = array_merge($wgFileExtensions, [
 	'pdf', 'svg', 'mp3', 'ogg', 'wav'
