@@ -34,8 +34,13 @@ RUN chmod -R +x /scripts/; \
 
 # Copy all configuration values to their respective directories
 COPY config /
+COPY LocalSettings.php /var/www/html/LocalSettings.php
 
 # Set file permissions
 RUN chmod -R 644 /etc/cron.d
+
+# Goes through nginx, PHP and the database. The long start period covers the sitemap build on start
+HEALTHCHECK --interval=1m --timeout=10s --start-period=5m --retries=3 \
+    CMD curl -fsS -o /dev/null "http://127.0.0.1/api.php?action=query&meta=siteinfo&format=json" || exit 1
 
 CMD ["/scripts/entrypoint.sh"]

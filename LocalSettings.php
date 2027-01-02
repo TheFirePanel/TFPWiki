@@ -15,6 +15,12 @@ if (!defined('MEDIAWIKI')) {
 	exit;
 }
 
+## Send errors to the container logs (docker logs), MediaWiki discards them by default
+# FileOperation covers the file backend, including S3
+foreach (['exception', 'error', 'FileOperation'] as $channel) {
+	$wgDebugLogGroups[$channel] = ['destination' => 'php://stderr', 'level' => 'warning'];
+}
+
 # Add CommonSettings from image.
 require_once("$IP/CommonSettings.php");
 
